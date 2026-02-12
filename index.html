@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Current Affairs Workflow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .step {
+            margin: 10px 0;
+        }
+        #progressBar {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        #progress {
+            height: 20px;
+            width: 0%;
+            background-color: #4CAF50;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📚 Daily Current Affairs Workflow</h1>
+
+<div class="container">
+
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Check PIB & Important News</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Select 8–10 Exam-Relevant Topics</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Add Static GK Connections</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Create 1–2 MCQs per Topic</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Update PPT Template</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Record Voice / Screen</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Edit & Final Review</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Create Thumbnail (Canva Template)</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Upload & Schedule Video</div>
+    <div class="step"><input type="checkbox" onclick="updateProgress()"> Share on Telegram / WhatsApp</div>
+
+    <div id="progressBar">
+        <div id="progress">0%</div>
+    </div>
+
+</div>
+
+<script>
+function updateProgress() {
+    let checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    let checked = 0;
+    checkboxes.forEach((box) => {
+        if (box.checked) checked++;
+    });
+    let percentage = Math.round((checked / checkboxes.length) * 100);
+    document.getElementById("progress").style.width = percentage + "%";
+    document.getElementById("progress").innerHTML = percentage + "%";
+}
+</script>
+
+</body>
+</html>
